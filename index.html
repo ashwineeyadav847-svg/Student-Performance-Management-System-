@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Student Performance Management System for managing, analyzing and tracking student academic performance."
+    >
+
+    <title>Student Performance Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="main-header">
+        <div class="header-content">
+            <h1>🎓 Student Performance Management System</h1>
+            <p>Manage, analyze and track student academic performance</p>
+        </div>
+    </header>
+
+
+    <main class="container">
+
+        <!-- ================= DASHBOARD ================= -->
+        <section class="dashboard-section">
+            <div class="section-heading">
+                <h2>📊 Dashboard</h2>
+                <p class="section-description">
+                    Overview of overall student performance.
+                </p>
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="dashboard-card">
+                    <div class="card-icon">👨‍🎓</div>
+                    <div>
+                        <h3>Total Students</h3>
+                        <p id="totalStudents">0</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-icon">📈</div>
+                    <div>
+                        <h3>Average Percentage</h3>
+                        <p id="averagePercentage">0%</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-icon">🏆</div>
+                    <div>
+                        <h3>Highest Percentage</h3>
+                        <p id="highestPercentage">0%</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-icon">📉</div>
+                    <div>
+                        <h3>Lowest Percentage</h3>
+                        <p id="lowestPercentage">0%</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-icon">✅</div>
+                    <div>
+                        <h3>Passed Students</h3>
+                        <p id="passedStudents">0</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-icon">❌</div>
+                    <div>
+                        <h3>Failed Students</h3>
+                        <p id="failedStudents">0</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ================= GRADE DISTRIBUTION ================= -->
+        <section class="grade-section">
+            <div class="section-heading">
+                <h2>🎯 Grade Distribution</h2>
+                <p class="section-description">
+                    Distribution of students according to their grades.
+                </p>
+            </div>
+
+            <div class="grade-grid">
+
+                <div class="grade-card grade-card-aplus">
+                    <span class="grade-large">A+</span>
+                    <strong id="gradeAPlus">0</strong>
+                    <small>Students</small>
+                </div>
+
+                <div class="grade-card grade-card-a">
+                    <span class="grade-large">A</span>
+                    <strong id="gradeA">0</strong>
+                    <small>Students</small>
+                </div>
+
+                <div class="grade-card grade-card-b">
+                    <span class="grade-large">B</span>
+                    <strong id="gradeB">0</strong>
+                    <small>Students</small>
+                </div>
+
+                <div class="grade-card grade-card-c">
+                    <span class="grade-large">C</span>
+                    <strong id="gradeC">0</strong>
+                    <small>Students</small>
+                </div>
+
+                <div class="grade-card grade-card-d">
+                    <span class="grade-large">D</span>
+                    <strong id="gradeD">0</strong>
+                    <small>Students</small>
+                </div>
+
+                <div class="grade-card grade-card-f">
+                    <span class="grade-large">F</span>
+                    <strong id="gradeF">0</strong>
+                    <small>Students</small>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ================= TOP PERFORMERS ================= -->
+        <section class="top-performers-section">
+            <div class="section-heading">
+                <h2>🏆 Top Performers</h2>
+                <p class="section-description">
+                    Students ranked according to their overall percentage.
+                </p>
+            </div>
+
+            <div class="table-container">
+                <table class="top-performers-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Student Name</th>
+                            <th>Roll Number</th>
+                            <th>Percentage</th>
+                            <th>Grade</th>
+                            <th>Result</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="topPerformersBody"></tbody>
+                </table>
+            </div>
+
+            <p id="noTopPerformersMessage" class="no-records">
+                No student records available.
+            </p>
+        </section>
+
+
+        <!-- ================= SUBJECT ANALYSIS ================= -->
+        <section class="subject-analysis-section">
+            <div class="section-heading">
+                <h2>📚 Subject-wise Class Analysis</h2>
+                <p class="section-description">
+                    Overall performance of students in each subject.
+                </p>
+            </div>
+
+            <div class="table-container">
+                <table class="subject-analysis-table">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Average Mark</th>
+                            <th>Highest Mark</th>
+                            <th>Lowest Mark</th>
+                            <th>Passed</th>
+                            <th>Failed</th>
+                            <th>Students</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="subjectAnalysisBody"></tbody>
+                </table>
+            </div>
+
+            <p id="noSubjectAnalysisMessage" class="no-records">
+                No subject analysis available.
+            </p>
+        </section>
+
+
+        <!-- ================= CLASS PERFORMANCE CHART ================= -->
+        <section class="class-performance-section">
+            <div class="section-heading">
+                <h2>📊 Overall Class Performance</h2>
+                <p class="section-description">
+                    Percentage comparison of all students.
+                </p>
+            </div>
+
+            <div
+                id="classPerformanceChart"
+                class="class-performance-chart"
+            ></div>
+
+            <p id="noClassPerformanceMessage" class="chart-empty">
+                No student records available.
+            </p>
+        </section>
+
+
+        <!-- ================= ADD / EDIT STUDENT ================= -->
+        <section class="form-section">
+
+            <div class="section-heading">
+                <h2 id="formTitle">➕ Add Student Result</h2>
+                <p class="section-description">
+                    Enter student details and subject-wise marks.
+                </p>
+            </div>
+
+            <form id="studentForm">
+
+                <div class="form-group">
+                    <label for="studentName">Student Name</label>
+
+                    <input
+                        type="text"
+                        id="studentName"
+                        placeholder="Enter student name"
+                        autocomplete="off"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="rollNumber">Roll Number</label>
+
+                    <input
+                        type="text"
+                        id="rollNumber"
+                        placeholder="Enter roll number"
+                        autocomplete="off"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group full-width">
+                    <label for="subjects">
+                        Subjects and Marks
+                    </label>
+
+                    <textarea
+                        id="subjects"
+                        rows="7"
+                        placeholder="Python - 85
+DBMS - 78
+HTML - 92"
+                        spellcheck="false"
+                        required
+                    ></textarea>
+
+                    <small class="input-note">
+                        Enter one subject per line in the format:
+                        <strong>Subject - Marks</strong>
+                        <br>
+                        Marks must be between 0 and 100.
+                    </small>
+                </div>
+
+
+                <div class="form-buttons">
+
+                    <button
+                        type="submit"
+                        id="submitButton"
+                        class="primary-button"
+                    >
+                        📊 Calculate Result
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancelEditButton"
+                        class="secondary-button"
+                        hidden
+                    >
+                        ✖ Cancel Edit
+                    </button>
+
+                </div>
+
+            </form>
+        </section>
+
+
+        <!-- ================= STUDENT RESULT ================= -->
+        <section
+            id="resultSection"
+            class="result-section"
+            hidden
+        >
+
+            <div class="result-header">
+
+                <div>
+                    <h2>📄 Student Result</h2>
+                    <p class="section-description">
+                        Detailed performance report of the selected student.
+                    </p>
+                </div>
+
+                <div class="result-actions">
+
+                    <button
+                        type="button"
+                        id="downloadReportButton"
+                        class="primary-button"
+                    >
+                        📄 Download Report
+                    </button>
+
+                    <button
+                        type="button"
+                        id="printResultButton"
+                        class="secondary-button"
+                    >
+                        🖨️ Print Result
+                    </button>
+
+                    <button
+                        type="button"
+                        id="closeResultButton"
+                        class="secondary-button"
+                    >
+                        ✖ Close
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="resultContent"
+                aria-live="polite"
+            ></div>
+
+
+            <!-- ================= PERFORMANCE SUMMARY ================= -->
+            <div class="performance-summary-section">
+
+                <h2>📌 Performance Summary</h2>
+
+                <div class="performance-summary">
+
+                    <div class="summary-card">
+                        <span>📚</span>
+                        <h3>Number of Subjects</h3>
+                        <p id="summarySubjects">0</p>
+                    </div>
+
+                    <div class="summary-card">
+                        <span>🏆</span>
+                        <h3>Highest Subject Mark</h3>
+                        <p id="summaryHighest">0</p>
+                    </div>
+
+                    <div class="summary-card">
+                        <span>📉</span>
+                        <h3>Lowest Subject Mark</h3>
+                        <p id="summaryLowest">0</p>
+                    </div>
+
+                    <div class="summary-card">
+                        <span>📈</span>
+                        <h3>Average Subject Mark</h3>
+                        <p id="summaryAverage">0</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= SUBJECT PERFORMANCE CHART ================= -->
+            <div class="performance-chart-section">
+
+                <h2>📊 Subject Performance Chart</h2>
+
+                <div
+                    id="performanceChart"
+                    class="performance-chart"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= STUDENT RECORDS ================= -->
+        <section class="records-section">
+
+            <div class="records-header">
+
+                <div>
+                    <h2>👨‍🎓 Student Records</h2>
+                    <p class="section-description">
+                        Search, filter, sort, view, edit and delete student records.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    id="exportCsvButton"
+                    class="primary-button"
+                >
+                    📥 Export CSV
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+            <div class="search-filter-area">
+
+                <div class="form-group">
+                    <label for="searchInput">🔎 Search Student</label>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search by name or roll number"
+                        autocomplete="off"
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="resultFilter">Result</label>
+
+                    <select id="resultFilter">
+                        <option value="ALL">All Results</option>
+                        <option value="PASS">PASS</option>
+                        <option value="FAIL">FAIL</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="gradeFilter">Grade</label>
+
+                    <select id="gradeFilter">
+                        <option value="ALL">All Grades</option>
+                        <option value="A+">A+</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                        <option value="F">F</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="sortSelect">Sort By</label>
+
+                    <select id="sortSelect">
+                        <option value="default">Default Order</option>
+                        <option value="nameAsc">Name A-Z</option>
+                        <option value="nameDesc">Name Z-A</option>
+                        <option value="percentageHigh">
+                            Percentage High-Low
+                        </option>
+                        <option value="percentageLow">
+                            Percentage Low-High
+                        </option>
+                        <option value="grade">
+                            Grade A+ to F
+                        </option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <!-- RECORD TABLE -->
+            <div class="table-container records-table-container">
+
+                <table class="records-table">
+
+                    <thead>
+                        <tr>
+                            <th>Roll Number</th>
+                            <th>Student Name</th>
+                            <th>Subjects</th>
+                            <th>Total Marks</th>
+                            <th>Maximum Marks</th>
+                            <th>Percentage</th>
+                            <th>Grade</th>
+                            <th>Result</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentRecordsBody"></tbody>
+
+                </table>
+
+            </div>
+
+            <p id="noRecordsMessage" class="no-records">
+                No student records available.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="main-footer">
+        <p>
+            © 2026 Student Performance Management System
+        </p>
+        <p>
+            Built using HTML, CSS, JavaScript and Local Storage
+        </p>
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
